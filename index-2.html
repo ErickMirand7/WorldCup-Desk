@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The World Cup Desk — 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap');
+  :root{
+    --body:#ffffff;--bg:#f4f5f6;--panel:#ffffff;--panel2:#eef1f4;--bd:#e4e7ea;--bd2:#d0d5da;--ink:#1A237E;--mut:#474A4A;--dim:#8a9099;
+    --grid:#e7eaee;--rowline:#eef1f4;--selbg:#e8eaf6;--shadow:0 1px 2px rgba(26,35,126,.05),0 3px 12px rgba(26,35,126,.06);
+    --accent:#1A237E;--buy:#3CAC3B;--fade:#E61D25;--hold:#474A4A;--pos:#3CAC3B;--neg:#E61D25;--gold:#c98a12;--purple:#7c4dd0;--teal:#138f86;
+    --spain:#E61D25;--arg:#1A237E;--fra:#c98a12;--eng:#7c4dd0;--moro:#3CAC3B;--nor:#1393b5;--pack:#6c7a8c;
+    --hookbg:linear-gradient(135deg,#e7eaf5 0%,#eef0f6 55%,#f4f5f6 100%);--hookhead:#1A237E;--betbg:linear-gradient(180deg,#e9f5e9,#f4f6f4 60%);
+    --mono:"Oswald","DIN Alternate",ui-monospace,monospace;--sans:"Inter",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;--disp:"Archivo","Inter",system-ui,sans-serif;
+  }
+  :root.dark{
+    --body:#1a232e;--bg:#232d3a;--panel:#2c3744;--panel2:#35404f;--bd:#414d5d;--bd2:#4f5e70;--ink:#eef2f7;--mut:#9eabbc;--dim:#76828f;
+    --grid:#3a4554;--rowline:#3a4554;--selbg:#33485a;--shadow:0 1px 3px rgba(0,0,0,.22);
+    --accent:#5aa9ff;--buy:#34d989;--fade:#ff6f6f;--hold:#9eabbc;--pos:#34d989;--neg:#ff6f6f;--gold:#ffc24d;--purple:#bd93f5;--teal:#3fd6c8;
+    --spain:#f47068;--arg:#5fb0ff;--fra:#f3b54a;--eng:#bd93f5;--moro:#3fe0a8;--nor:#56d2ec;--pack:#97a5b8;
+    --hookbg:linear-gradient(135deg,#1f4570 0%,#27374f 50%,#2c3744 100%);--hookhead:#ffffff;--betbg:linear-gradient(180deg,#2d4a44,#2c3744 60%);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--body);color:var(--ink);font-family:var(--sans);display:flex;justify-content:center;padding:20px 12px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  .wrap{width:100%;max-width:1080px;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:18px 20px 16px}
+  .topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-bottom:14px;border-bottom:1px solid var(--bd);margin-bottom:15px}
+  .brand{display:flex;align-items:center;gap:11px}
+  .logo{width:34px;height:34px;display:flex;align-items:center;justify-content:center}
+  .brand h1{font-size:18px;font-weight:700;margin:0;letter-spacing:-.01em}.brand .s{font-size:11px;color:var(--mut);margin-top:1px}
+  .live{font-family:var(--mono);font-size:10.5px;color:var(--mut);display:flex;align-items:center;gap:6px}
+  .live .dot{width:7px;height:7px;border-radius:50%;background:var(--buy);box-shadow:0 0 6px var(--buy)}
+  .tbtn{cursor:pointer;background:var(--panel2);border:1px solid var(--bd2);color:var(--ink);border-radius:6px;padding:4px 11px;font-family:var(--sans);font-size:11px;font-weight:600}.tbtn:hover{border-color:var(--accent)}
+  .wcstripe{display:flex;align-items:center;flex:none}
+  .hook{background:var(--hookbg);border:1px solid var(--bd2);border-radius:11px;padding:17px 22px;margin-bottom:15px;position:relative;overflow:hidden}
+  .hook::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--buy),var(--accent),var(--gold))}
+  .hk-eye{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:7px}
+  .hk-head{font-size:25px;line-height:1.16;font-weight:800;color:var(--hookhead);margin-bottom:9px;letter-spacing:-.02em}
+  .hk-sub{font-size:13.5px;line-height:1.55;color:var(--ink);max-width:790px}.hk-sub b{color:var(--gold)}
+  @media(max-width:860px){.hk-head{font-size:20px}}
+  .cards{display:grid;grid-template-columns:1fr 1fr 2.1fr;gap:10px;margin-bottom:14px}
+  @media(max-width:860px){.cards{grid-template-columns:1fr 1fr}.sigc{grid-column:1/-1}}
+  .mc{background:var(--panel);border:1px solid var(--bd);border-top-width:3px;border-radius:10px;padding:13px 15px;display:flex;flex-direction:column;justify-content:center}
+  .mc.gw{flex-direction:row;align-items:center;gap:8px}.mc.gw .txt{flex:1;min-width:0}.mc.gw svg{flex:none;width:70px;height:42px}
+  .mc .lab{font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);font-weight:600}
+  .mc .big{font-family:var(--mono);font-size:25px;font-weight:700;margin-top:6px;line-height:1}
+  .mc .sub{font-size:11px;color:var(--mut);margin-top:5px;line-height:1.35}
+  .sigc{display:flex;flex-direction:column}
+  .sigtop{display:flex;align-items:center;gap:20px;margin-top:7px;margin-bottom:4px}
+  .ct{font-family:var(--mono);font-size:20px;font-weight:700}.ct span{display:block;font-family:var(--sans);font-size:9px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin-top:1px;font-weight:600}
+  .ladwrap{flex:1}
+  .pos{color:var(--pos)}.neg{color:var(--neg)}
+  .regime{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--bd);border-radius:10px;padding:10px 14px;margin-bottom:12px;flex-wrap:wrap}
+  .regime .lab{font-size:12px;font-weight:600;white-space:nowrap}
+  .regime input{-webkit-appearance:none;appearance:none;flex:1;min-width:160px;height:5px;border-radius:3px;background:linear-gradient(90deg,#1A237E,var(--gold),var(--fade));outline:none;cursor:pointer;border:none}
+  .regime input::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;background:#fff;border:2px solid var(--accent);box-shadow:0 0 6px rgba(90,169,255,.6);cursor:grab}
+  .regime input::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:#fff;border:2px solid var(--accent);cursor:grab}
+  .regime .read{font-family:var(--mono);font-size:12px;color:var(--mut);white-space:nowrap}.regime .read b{color:var(--accent)}
+  /* betting desk */
+  .betdesk{background:var(--betbg);border:1px solid var(--bd);border-left:3px solid var(--buy);border-radius:11px;padding:13px 16px;margin-bottom:6px}
+  .bd-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+  .bd-title{font-size:14px;font-weight:700;letter-spacing:-.01em}.bd-title span{font-weight:400;color:var(--mut);font-size:11.5px;margin-left:7px}
+  .stakes{display:flex;flex-wrap:wrap;gap:5px}
+  .stk{cursor:pointer;border:1px solid var(--bd2);background:var(--panel2);color:var(--ink);border-radius:6px;padding:5px 11px;font-family:var(--mono);font-size:12px;font-weight:500;user-select:none}
+  .stk.on{background:var(--buy);border-color:var(--buy);color:#fff;font-weight:700}
+  .bd-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:18px}@media(max-width:760px){.bd-grid{grid-template-columns:1fr}}
+  .betsel{background:var(--panel2);color:var(--ink);border:1px solid var(--bd2);border-radius:7px;padding:7px 10px;font-family:var(--sans);font-size:16px;font-weight:600;width:100%;cursor:pointer}
+  .betodds{font-family:var(--mono);font-size:11px;color:var(--mut);margin-top:6px}
+  .payoff{margin-top:11px}
+  .po-row{display:flex;align-items:center;gap:9px;margin:5px 0;font-size:11px}
+  .po-row .pl{width:34px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;font-size:9.5px;font-weight:600}
+  .po-track{flex:1;height:13px;background:var(--panel2);border-radius:4px;overflow:hidden}
+  .po-fill{height:100%;border-radius:4px}.po-fill.risk{background:var(--fade)}.po-fill.win{background:var(--buy)}
+  .po-row b{font-family:var(--mono);width:64px;text-align:right;font-size:12px}
+  .bd-ev{display:flex;align-items:baseline;gap:9px;margin-top:13px}
+  .evnum{font-family:var(--mono);font-size:30px;font-weight:700;line-height:1}
+  .evlab{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);font-weight:600}
+  .evv{font-size:11px;margin-top:7px;line-height:1.45;color:var(--mut)}.evv b{font-weight:700}
+  .bd-bhead{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);margin-bottom:8px}.bd-bhead span{font-weight:400;text-transform:none;letter-spacing:0;color:var(--mut);font-size:10.5px;margin-left:6px}
+  .vboard{display:flex;flex-direction:column;gap:3px}
+  .vb-row{display:flex;align-items:center;gap:8px;padding:4px 7px;border-radius:6px;cursor:pointer;font-size:12px}
+  .vb-row:hover{background:var(--panel2)}.vb-row.sel{background:var(--selbg);box-shadow:inset 2px 0 0 var(--accent)}
+  .vb-row .vn{font-weight:600;width:78px;display:flex;align-items:center;gap:6px}
+  .vb-row .vt{flex:1;height:9px;background:var(--panel2);border-radius:3px;position:relative;overflow:hidden}
+  .vb-row .vf{position:absolute;top:0;bottom:0;border-radius:3px}
+  .vb-row .ve{font-family:var(--mono);width:58px;text-align:right;font-weight:600}
+  .subnote{font-size:11px;color:var(--mut);font-style:italic;margin:0 0 14px}
+  .grid{display:grid;grid-template-columns:1.15fr 1fr;gap:12px}@media(max-width:860px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--bd);border-radius:10px}.card.span{grid-column:1/-1}
+  .card>.h{padding:9px 13px;border-bottom:1px solid var(--bd);background:rgba(90,169,255,.05);font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);display:flex;justify-content:space-between;align-items:center;border-radius:10px 10px 0 0;gap:8px}
+  .card>.h .ht{display:flex;align-items:center;gap:8px}.hdot{width:9px;height:9px;border-radius:3px;flex:none}
+  .card>.h .hint{font-weight:400;text-transform:none;letter-spacing:0;color:var(--mut);font-size:10.5px}
+  .card>.b{padding:10px 13px}
+  table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12px}
+  th{font-family:var(--sans);font-size:9.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);text-align:right;padding:3px 7px;border-bottom:1px solid var(--bd);font-weight:600;cursor:pointer;user-select:none}
+  th:first-child,td:first-child{text-align:left}
+  td{padding:6px 7px;border-bottom:1px solid var(--rowline);white-space:nowrap}tr:last-child td{border-bottom:none}
+  tbody tr{cursor:pointer}tbody tr:hover{background:var(--panel2)}tbody tr.sel{background:var(--selbg);box-shadow:inset 3px 0 0 var(--accent)}
+  .tname{font-family:var(--sans);font-weight:600;font-size:12.5px;display:flex;align-items:center;gap:7px}
+  .dot{width:8px;height:8px;border-radius:2px;display:inline-block;flex:none}
+  .sig{font-weight:700;font-size:9.5px;padding:2px 7px;border-radius:4px;font-family:var(--mono)}
+  .sig.BUY{background:rgba(52,217,137,.2);color:var(--buy)}.sig.LBUY{background:rgba(52,217,137,.13);color:var(--buy)}
+  .sig.HOLD{background:rgba(158,171,188,.16);color:var(--mut)}.sig.LFADE{background:rgba(255,111,111,.13);color:var(--fade)}.sig.FADE{background:rgba(255,111,111,.2);color:var(--fade)}
+  svg{width:100%;height:auto;display:block}.axis{font-size:10px;fill:var(--dim)}.axt{font-size:10.5px;fill:var(--mut)}.endlab{font-family:var(--mono);font-size:9.5px;font-weight:600}
+  .pchips{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px}
+  .pchip{cursor:pointer;border:1px solid var(--bd2);border-radius:5px;padding:3px 8px;font-size:11px;display:inline-flex;align-items:center;gap:5px;background:var(--panel2);color:var(--ink);user-select:none}
+  .pchip i{width:8px;height:8px;border-radius:2px}.pchip:hover{border-color:var(--accent)}.pchip.off{opacity:.4;text-decoration:line-through}
+  .gt{width:100%;border-collapse:collapse;font-size:12px}.gt td{padding:6px 7px;border-bottom:1px solid var(--rowline)}
+  .gt .pn{font-family:var(--sans);font-weight:600}.gt .tm{font-family:var(--sans);color:var(--mut);font-size:11px}.gt .rt{font-family:var(--mono);text-align:right}
+  .gt .bar{height:7px;background:linear-gradient(90deg,var(--teal),#8df0e4);border-radius:3px;display:inline-block;vertical-align:middle}
+  .fifa td{padding:6px 7px;border-bottom:1px solid var(--rowline);font-family:var(--mono);font-size:12px}.fifa .tn{font-family:var(--sans);font-weight:600}
+  .fifa th,.fifa td{text-align:right}.fifa th:first-child,.fifa td:first-child,.fifa th:last-child,.fifa td:last-child{text-align:left}
+  .elob{display:inline-block;width:30px;height:5px;border-radius:3px;background:var(--panel2);vertical-align:middle;margin-left:5px;overflow:hidden}.elob i{display:block;height:100%;background:var(--accent);border-radius:3px}
+  .read2{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:760px){.read2{grid-template-columns:1fr;gap:14px}}
+  .rh{font-family:var(--disp);font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:9px;padding-bottom:5px;border-bottom:1px solid var(--rowline)}
+  .rh.ov{color:var(--fade)}.rh.dh{color:var(--buy)}
+  .ri{font-size:12.5px;line-height:1.45;margin-bottom:10px}.ri:last-child{margin-bottom:0}.ri b{color:var(--ink);font-weight:700}.ri span{color:var(--mut)}
+  .pathnote{margin-top:14px;padding-top:12px;border-top:1px solid var(--rowline);font-size:12px;line-height:1.5;color:var(--mut)}.pathnote b{color:var(--ink);font-weight:700}
+  .dv{font-weight:700}.dv.up{color:var(--buy)}.dv.dn{color:var(--fade)}.dv.eq{color:var(--mut)}
+  .desknote{margin-top:14px;border:1px solid var(--bd);border-left:3px solid var(--accent);background:var(--panel);border-radius:9px;padding:13px 16px}
+  .desknote .dh{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;font-weight:700}
+  .desknote p{font-size:13px;line-height:1.6;margin:0 0 8px;color:var(--ink)}.desknote p:last-child{margin-bottom:0}.desknote b{color:var(--ink)}
+  .verdict{margin-top:14px;background:var(--panel);border:1px solid var(--bd);border-radius:9px;padding:13px 16px}
+  .verdict .vt{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-bottom:7px}
+  .verdict .vm{font-size:13.5px;line-height:1.55}.verdict .vm b{color:var(--ink)}
+  .sg{display:inline-block;font-family:var(--mono);font-size:9.5px;font-weight:700;padding:1px 6px;border-radius:4px;margin:0 1px}
+  .sg.b{background:rgba(52,217,137,.2);color:var(--buy)}.sg.f{background:rgba(255,111,111,.2);color:var(--fade)}.sg.h{background:rgba(158,171,188,.16);color:var(--mut)}
+  .foot{margin-top:10px;font-size:10px;color:var(--dim);line-height:1.5;font-style:italic}
+  .brand h1,.hk-head,.hk-eye,.card>.h,.mc .lab,.bd-title,.bd-bhead,th,.desknote .dh,.verdict .vt{font-family:var(--disp)}
+  .hook,.mc,.regime,.betdesk,.card,.desknote,.verdict{box-shadow:var(--shadow)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand"><div class="logo"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><defs><clipPath id="bc"><circle cx="16" cy="16" r="12.6"/></clipPath></defs><circle cx="16" cy="16" r="12.6" fill="#ffffff" stroke="#1c2b4d" stroke-width="0.8"/><g clip-path="url(#bc)"><g stroke="#1c2b4d" stroke-width="1.1"><line x1="16" y1="11" x2="16" y2="3.2"/><line x1="20" y1="13.9" x2="28.2" y2="12"/><line x1="18.5" y1="18.7" x2="23.5" y2="26.4"/><line x1="13.5" y1="18.7" x2="8.5" y2="26.4"/><line x1="12" y1="13.9" x2="3.8" y2="12"/></g><polygon points="16,11 20,13.9 18.5,18.7 13.5,18.7 12,13.9" fill="#1c2b4d"/><g fill="#1c2b4d"><circle cx="16" cy="3.2" r="3.3"/><circle cx="28.2" cy="12" r="3.3"/><circle cx="23.5" cy="26.4" r="3.3"/><circle cx="8.5" cy="26.4" r="3.3"/><circle cx="3.8" cy="12" r="3.3"/></g></g></svg></div><div><h1>The World Cup Desk</h1><div class="s">2026 FIFA World Cup &middot; priced as a market</div></div></div>
+    <div class="wcstripe"><svg viewBox="0 0 64 32" width="62" height="30" aria-hidden="true"><polygon points="6,3 15,3 9,29 0,29" fill="#E61D25"/><polygon points="20,3 29,3 23,29 14,29" fill="#E8A317"/><polygon points="34,3 43,3 37,29 28,29" fill="#3CAC3B"/><polygon points="48,3 57,3 51,29 42,29" fill="#1A237E"/></svg></div>
+  </div>
+
+  <div class="hook">
+    <div class="hk-eye">Investment thesis &middot; ability and disorder</div>
+    <div class="hk-head">A World Cup is too short to crown the best team.</div>
+    <div class="hk-sub">Run the 2026 field nine thousand times and ability barely outruns chance once the knockouts begin. The market keeps overpaying for star power the results don't reward, which leaves one team the math likes far more than the bookmakers do: <b>Argentina</b>.</div>
+  </div>
+
+  <div class="cards">
+    <div class="mc gw" style="border-top-color:var(--spain)"><div class="txt"><div class="lab">Model favorite</div><div class="big" style="color:var(--spain)" id="m1">Spain</div><div class="sub" id="m1s"></div></div><svg id="g1" viewBox="0 0 78 46"></svg></div>
+    <div class="mc" style="border-top-color:var(--buy)"><div class="lab">Spain edge vs market</div><div class="big" id="m2"></div><div class="sub">fair value minus the 18% market price</div></div>
+    <div class="mc sigc" style="border-top-color:var(--accent)"><div class="lab">Desk signals &middot; value ladder</div>
+      <div class="sigtop"><div class="ct" style="color:var(--buy)" id="cBuy">0<span>buy</span></div><div class="ct" style="color:var(--mut)" id="cHold">0<span>hold</span></div><div class="ct" style="color:var(--fade)" id="cFade">0<span>fade</span></div>
+        <div style="font-size:11px;color:var(--mut);line-height:1.4" id="sigLine"></div></div>
+      <div class="ladwrap"><svg id="ladder" viewBox="0 0 360 130"></svg></div></div>
+  </div>
+
+  <div class="regime"><span class="lab">Market regime</span><input type="range" id="reg" min="0.8" max="3.0" step="0.01" value="1.0"><span class="read" id="regread"></span></div>
+
+  <div class="betdesk">
+    <div class="bd-top"><div class="bd-title">Betting desk <span>turn the edge into dollars</span></div><div class="stakes" id="stakes"></div></div>
+    <div class="bd-grid">
+      <div class="bd-ticket">
+        <select class="betsel" id="betsel"></select>
+        <div class="betodds" id="betodds"></div>
+        <div class="payoff">
+          <div class="po-row"><span class="pl">Risk</span><div class="po-track"><span class="po-fill risk" id="poRisk"></span></div><b class="neg" id="bLose"></b></div>
+          <div class="po-row"><span class="pl">Win</span><div class="po-track"><span class="po-fill win" id="poWin"></span></div><b class="pos" id="bWin"></b></div>
+        </div>
+        <div class="bd-ev"><div class="evnum" id="bEV"></div><div class="evlab">expected<br>value</div></div>
+        <div class="evv" id="bVerdict"></div>
+      </div>
+      <div class="bd-board">
+        <div class="bd-bhead">Value board <span>every team, ranked by expected value on this stake</span></div>
+        <div class="vboard" id="vboard"></div>
+      </div>
+    </div>
+  </div>
+  <p class="subnote">Pick a stake and a team, or click any team anywhere. Expected value is what the bet returns on average <i>if the model is right</i>, positive only when the book pays more than the model's odds. The regime slider re-prices the whole book.</p>
+
+  <div class="grid">
+    <div class="card"><div class="h"><span class="ht"><span class="hdot" style="background:var(--accent)"></span>Positions</span> <span class="hint">ability = Elo &middot; draw = group opp Elo</span></div>
+      <div class="b" style="padding:6px 11px"><table><thead><tr><th data-s="t">Team</th><th data-s="a">Ability</th><th data-s="d">Draw</th><th data-s="k">Price</th><th data-s="f">Fair</th><th data-s="e">Edge</th><th>Signal</th></tr></thead><tbody id="wl"></tbody></table></div></div>
+    <div class="card"><div class="h"><span class="ht"><span class="hdot" style="background:var(--buy)"></span>Value map</span> <span class="hint">above line = undervalued</span></div>
+      <div class="b"><div class="pchips" id="pchips"></div><svg id="vchart" viewBox="0 0 430 360"><defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#9eabbc"/></marker></defs></svg></div></div>
+    <div class="card"><div class="h"><span class="ht"><span class="hdot" style="background:var(--gold)"></span>Chaos &middot; chance vs disorder</span> <span class="hint">dark horses appear</span></div>
+      <div class="b"><svg id="cchart" viewBox="0 0 430 300"></svg></div></div>
+    <div class="card"><div class="h"><span class="ht"><span class="hdot" style="background:var(--purple)"></span>Where the title goes</span> <span class="hint">live, by confederation</span></div>
+      <div class="b"><svg id="donut" viewBox="0 0 430 220"></svg></div></div>
+    <div class="card"><div class="h"><span class="ht"><span class="hdot" style="background:var(--fade)"></span>Desk vs FIFA ranking</span> <span class="hint">where we disagree with the table</span></div>
+      <div class="b" style="padding:6px 11px"><table class="fifa"><thead><tr><th>Team</th><th>FIFA</th><th>Desk</th><th>Our take</th></tr></thead><tbody id="fifab"></tbody></table></div></div>
+    <div class="card"><div class="h"><span class="ht"><span class="hdot" style="background:var(--teal)"></span>Upset threats</span> <span class="hint">scorers the model can't price</span></div>
+      <div class="b" style="padding:6px 11px"><table class="gt"><tbody id="gtb"></tbody></table></div></div>
+    <div class="card span"><div class="h"><span class="ht"><span class="hdot" style="background:var(--gold)"></span>The read &middot; overrated and overlooked</span> <span class="hint">named calls, and the ability behind them</span></div>
+      <div class="b"><div class="read2">
+        <div><div class="rh ov">Overrated</div>
+          <div class="ri"><b>France</b> <span>third in the world by ability, the book prices them second. You're paying for the attack, not the results.</span></div>
+          <div class="ri"><b>England</b> <span>fourth in ability, priced like a winner on a World Cup they have not reached the final of since 1966.</span></div>
+          <div class="ri"><b>Brazil</b> <span>fifth in ability now, still priced on the shirt more than on the current side.</span></div></div>
+        <div><div class="rh dh">Dark horses</div>
+          <div class="ri"><b>Colombia</b> <span>seventh in the world by ability, yet the book ignores them and FIFA buries them at thirteenth.</span></div>
+          <div class="ri"><b>Norway</b> <span>twelfth and rising with Haaland up top, underrated only because they keep missing the big stage.</span></div>
+          <div class="ri"><b>Croatia</b> <span>tenth in ability and the most stubborn over-performer in the knockouts, a 2018 finalist that refuses to fade.</span></div></div>
+      </div>
+      <div class="pathnote"><b>The path:</b> Spain pairs top ability with the softest group (opponents averaging 1670 Elo); France drew the hardest (1799). The bracket seeds by strength, so Spain and Argentina sit in opposite halves and can only meet in the final, as can France and England, but top seeds can still collide as early as the round of 16.</div>
+      </div>
+  </div>
+
+  <div class="desknote"><div class="dh">Desk note &middot; why it matters</div>
+    <p><b>The edge lives in the disagreement.</b> When the model and the market diverge, one is mispriced, and that is the only place an edge can exist. The cleanest read is Argentina, loved by the math and doubted by the book; the famous attacking names, France, England, Brazil, are priced for talent the results do not yet back.</p>
+    <p><b>A tournament is too short to reward being the best.</b> Slide toward chaos and the favorites collapse into the pack while the title drains out of Europe, from 63% to 50%. Seven knockout games is a tiny sample, so ability buys far less than intuition assumes, which is why a favorite's honest price sits below the naive model.</p>
+    <p><b>We part ways with FIFA in two places.</b> The official table has Morocco eighth in the world and Colombia down at thirteenth; the desk has that almost exactly backwards. Whichever you trust is itself a bet.</p></div>
+
+  <div class="verdict"><div class="vt">The call</div>
+    <div class="vm"><b>Long Argentina</b> <span class="sg b">BUY</span>, the one team clearly below fair value, with <b>Colombia</b> a smaller lean-buy the FIFA table badly underrates. Short the names the market overpays, France, England, Brazil, Germany <span class="sg f">FADE</span>. Spain is a hold <span class="sg h">HOLD</span>, flattered by the flat model and one Yamal injury from collapsing.</div></div>
+  <p class="foot">Fair value from a Monte-Carlo model frozen pre-kickoff; prices from sportsbook odds, margin removed; FIFA ranks from the official 11 June 2026 update. Player and regime effects are scenarios, not fitted causal estimates.</p>
+</div>
+
+<script>
+const Ts=[0.8,1.0,1.2,1.4,1.6,1.8,2.0,2.3,2.6,3.0];
+const S={
+"0.80":{Spain:26.28,Argentina:16.07,France:12.27,England:6.62,Portugal:4.25,Brazil:4.53,Netherlands:3.52,Colombia:4.52,Germany:1.95,Morocco:0.57,Norway:1.5},
+"1.00":{Spain:24.8,Argentina:14.92,France:11.37,England:6.45,Portugal:4.42,Brazil:3.97,Netherlands:3.32,Colombia:4.15,Germany:2.02,Morocco:0.63,Norway:1.7},
+"1.20":{Spain:22.43,Argentina:13.0,France:9.77,England:6.75,Portugal:4.75,Brazil:4.93,Netherlands:3.5,Colombia:4.32,Germany:2.72,Morocco:0.97,Norway:1.9},
+"1.40":{Spain:18.58,Argentina:12.77,France:10.83,England:6.53,Portugal:4.32,Brazil:4.88,Netherlands:4.03,Colombia:4.13,Germany:2.42,Morocco:1.03,Norway:2.0},
+"1.60":{Spain:17.83,Argentina:12.08,France:9.58,England:5.8,Portugal:4.6,Brazil:4.92,Netherlands:3.77,Colombia:3.85,Germany:2.87,Morocco:1.48,Norway:2.2},
+"1.80":{Spain:16.28,Argentina:11.58,France:9.13,England:5.65,Portugal:4.07,Brazil:4.65,Netherlands:3.48,Colombia:4.63,Germany:3.0,Morocco:1.48,Norway:2.2},
+"2.00":{Spain:15.28,Argentina:10.3,France:8.83,England:6.05,Portugal:4.68,Brazil:5.05,Netherlands:3.85,Colombia:3.85,Germany:2.8,Morocco:1.3,Norway:2.3},
+"2.30":{Spain:14.52,Argentina:9.25,France:8.45,England:6.37,Portugal:4.25,Brazil:4.25,Netherlands:4.18,Colombia:4.05,Germany:2.93,Morocco:1.38,Norway:2.4},
+"2.60":{Spain:12.45,Argentina:9.23,France:7.78,England:5.58,Portugal:3.88,Brazil:4.23,Netherlands:3.93,Colombia:4.22,Germany:3.05,Morocco:1.53,Norway:2.5},
+"3.00":{Spain:11.85,Argentina:8.28,France:7.1,England:5.25,Portugal:4.13,Brazil:5.05,Netherlands:3.9,Colombia:4.23,Germany:2.87,Morocco:1.33,Norway:2.5}};
+const MKT={Spain:18.2,Argentina:9.1,France:17.5,England:13.3,Brazil:10.5,Portugal:10.5,Germany:7.7,Netherlands:4.8,Colombia:2.4};
+const ELO={Spain:2165,Argentina:2113,France:2081,England:2020,Brazil:1984,Portugal:1984,Germany:1923,Netherlands:1961,Colombia:1975};
+const DRAW={Spain:1670,Germany:1682,Brazil:1707,England:1723,Netherlands:1753,Argentina:1753,Portugal:1786,Colombia:1789,France:1799};
+function drawCell(t){const v=DRAW[t];const tier=v<1715?['Easy','var(--buy)']:v>1770?['Tough','var(--fade)']:['Fair','var(--mut)'];return `<span style="color:${tier[1]};font-family:var(--disp);font-size:10.5px;font-weight:700">${tier[0]}</span> <span style="color:var(--mut);font-size:10px">${v}</span>`;}
+const CLR={Spain:"--spain",Argentina:"--arg",France:"--fra",England:"--eng",Brazil:"--pack",Portugal:"--pack",Germany:"--pack",Netherlands:"--pack",Colombia:"--pack",Morocco:"--moro",Norway:"--nor"};
+const TEAMS=Object.keys(MKT);
+const STARS=[{n:"Yamal",team:"Spain",r:0.64},{n:"Mbappé",team:"France",r:0.50},{n:"Messi",team:"Argentina",r:0.69},{n:"Bellingham",team:"England",r:0.69},{n:"Vinícius",team:"Brazil",r:0.63}];
+const GT=[{p:"Viktor Gyökeres",t:"Sweden",g:20,r:0.61},{p:"Brahim Díaz",t:"Morocco",g:15,r:0.58},{p:"Mehdi Taremi",t:"Iran",g:59,r:0.56},{p:"Ayoub El Kaabi",t:"Morocco",g:36,r:0.51},{p:"Jonathan David",t:"Canada",g:39,r:0.51},{p:"Patrik Schick",t:"Czechia",g:26,r:0.48},{p:"E. Shomurodov",t:"Uzbekistan",g:44,r:0.47},{p:"Enner Valencia",t:"Ecuador",g:49,r:0.47}];
+const CONF=[["UEFA","#1A237E"],["CONMEBOL","#3CAC3B"],["CONCACAF","#E8A317"],["AFC","#7c4dd0"],["CAF","#E61D25"],["Other","#8a9099"]];
+const CONFT={"0.80":[62.6,28.8,4.0,1.9,1.5,1.2],"1.00":[61.4,27.5,4.7,2.9,2.1,1.5],"1.20":[59.2,27.9,4.7,3.4,3.2,1.6],"1.40":[57.7,27.3,5.3,4.5,3.2,1.9],"1.60":[56.1,26.8,5.2,5.2,4.2,2.4],"1.80":[54.1,26.5,5.8,6.1,4.9,2.6],"2.00":[54.7,25.7,5.3,6.6,5.1,2.5],"2.30":[53.5,24.9,6.0,7.1,5.8,2.7],"2.60":[50.9,24.9,5.8,8.1,6.8,3.4],"3.00":[50.0,24.6,6.3,8.3,7.3,3.4]};
+const FIFA=[["Argentina",1],["Spain",2],["France",3],["England",4],["Portugal",5],["Brazil",6],["Netherlands",7],["Morocco",8],["Belgium",9],["Germany",10],["Croatia",11],["Colombia",13]];
+const MODELP={Spain:24.8,Argentina:14.9,France:11.4,England:6.5,Portugal:4.4,Colombia:4.2,Brazil:4.0,Netherlands:3.3,Croatia:2.3,Germany:2.0,Belgium:1.5,Morocco:0.6};
+const mRank={};Object.keys(MODELP).sort((a,b)=>MODELP[b]-MODELP[a]).forEach((t,i)=>mRank[t]=i+1);
+const col=k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+const Tmin=0.8,Tmax=3.0;
+function fairAt(T,tm){if(T<=Ts[0])return S[Ts[0].toFixed(2)][tm];if(T>=Ts[Ts.length-1])return S[Ts[Ts.length-1].toFixed(2)][tm];let i=0;while(Ts[i+1]<T)i++;const a=S[Ts[i].toFixed(2)][tm],b=S[Ts[i+1].toFixed(2)][tm],f=(T-Ts[i])/(Ts[i+1]-Ts[i]);return a+(b-a)*f;}
+function confAt(T){if(T<=Ts[0])return CONFT[Ts[0].toFixed(2)];if(T>=Ts[Ts.length-1])return CONFT[Ts[Ts.length-1].toFixed(2)];let i=0;while(Ts[i+1]<T)i++;const lo=CONFT[Ts[i].toFixed(2)],hi=CONFT[Ts[i+1].toFixed(2)],f=(T-Ts[i])/(Ts[i+1]-Ts[i]);return lo.map((x,j)=>x+(hi[j]-x)*f);}
+const fragRaw={};TEAMS.forEach(t=>fragRaw[t]=Math.max(0,S["0.80"][t]-S["2.00"][t]));
+const out=new Set();let sel=null,sortBy="f";
+const level=T=>T<0.97?"upsets rare":T<1.15?"normal tournament":T<1.7?"upsets common":T<2.3?"lots of upsets":"wide open";
+function meff(tm,T){let m=fairAt(T,tm);STARS.forEach(s=>{if(s.team===tm&&out.has(s.n))m*=s.r;});return m;}
+const sigOf=e=>e>=3?"BUY":e>=1?"LBUY":e>-1?"HOLD":e>-3?"LFADE":"FADE";
+const sigClr=e=>e>=1?"--buy":e<=-1?"--fade":"--hold";
+function pick(t){sel=(sel===t)?null:t;render();}
+
+function gauge(id,frac,label,color){const sv=document.getElementById(id),cx=39,cy=40,r=29,p=Math.max(0,Math.min(1,frac));
+  const arc=(a0,a1)=>{const P=a=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];const[x0,y0]=P(a0),[x1,y1]=P(a1),lg=(a1-a0)>Math.PI?1:0;return `M${x0},${y0} A${r},${r} 0 ${lg} 1 ${x1},${y1}`;};
+  sv.innerHTML=`<path d="${arc(Math.PI,2*Math.PI)}" fill="none" stroke="${col('--bd2')}" stroke-width="6" stroke-linecap="round"/><path d="${arc(Math.PI,Math.PI+p*Math.PI)}" fill="none" stroke="${color}" stroke-width="6" stroke-linecap="round"/><text x="${cx}" y="${cy-3}" text-anchor="middle" style="font-family:var(--mono);font-size:13px;font-weight:700;fill:${color}">${label}</text>`;}
+
+function drawLadder(T){const sv=document.getElementById("ladder");const rows=TEAMS.map(t=>({t,e:meff(t,T)-MKT[t]})).sort((a,b)=>b.e-a.e);
+  const w=360,rh=12.6,top=3,h=top+rows.length*rh+3;sv.setAttribute("viewBox",`0 0 ${w} ${h}`);
+  const lx=42,bx=lx+6,maxe=Math.max(...rows.map(r=>Math.abs(r.e)))||1,bw=w-bx-46,sc=bw/maxe;let g="";
+  rows.forEach((r,i)=>{const y=top+i*rh,c=r.e>=0?'--buy':'--fade',wd=Math.max(1.5,Math.abs(r.e)*sc);
+    g+=`<text x="${lx}" y="${y+9}" text-anchor="end" style="font-family:var(--mono);font-size:10px;fill:${col(CLR[r.t])};font-weight:600">${r.t.slice(0,3).toUpperCase()}</text>`;
+    g+=`<rect x="${bx}" y="${y+2}" width="${wd}" height="8" rx="2" fill="${col(c)}" opacity=".9"/>`;
+    g+=`<text x="${bx+wd+4}" y="${y+9}" style="font-family:var(--mono);font-size:9.5px;fill:${col(c)};font-weight:600">${r.e>=0?'+':''}${r.e.toFixed(1)}</text>`;});
+  sv.innerHTML=g;}
+
+function spark(tm){const w=62,h=18,vals=Ts.map(t=>S[t.toFixed(2)][tm]),mn=Math.min(...vals),mx=Math.max(...vals),rng=(mx-mn)||1;
+  const pts=vals.map((v,i)=>`${(i/(Ts.length-1))*w},${h-2-((v-mn)/rng)*(h-4)}`).join(" ");const up=vals[vals.length-1]>=vals[0];
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="vertical-align:middle"><polyline points="${pts}" fill="none" stroke="${col(up?'--buy':'--fade')}" stroke-width="1.4" opacity=".85"/></svg>`;}
+function drawWL(T){const rows=TEAMS.map(t=>({t,k:MKT[t],f:meff(t,T),e:meff(t,T)-MKT[t]}));
+  const cmp={t:(a,b)=>a.t.localeCompare(b.t),a:(a,b)=>ELO[b.t]-ELO[a.t],d:(a,b)=>DRAW[a.t]-DRAW[b.t],k:(a,b)=>b.k-a.k,f:(a,b)=>b.f-a.f,e:(a,b)=>b.e-a.e};rows.sort(cmp[sortBy]);
+  let h="";rows.forEach(r=>{const sg=sigOf(r.e),lab={BUY:"BUY",LBUY:"lean buy",HOLD:"hold",LFADE:"lean fade",FADE:"FADE"}[sg];
+    h+=`<tr class="${sel===r.t?'sel':''}" onclick="pick('${r.t}')"><td class="tname"><span class="dot" style="background:${col(CLR[r.t])}"></span>${r.t}</td><td>${ELO[r.t]} <span class="elob"><i style="width:${Math.max(8,Math.min(100,(ELO[r.t]-1900)/2.8))}%"></i></span></td><td>${drawCell(r.t)}</td><td>${r.k.toFixed(1)}</td><td>${r.f.toFixed(1)}</td><td class="${r.e>=0?'pos':'neg'}">${r.e>=0?'+':''}${r.e.toFixed(1)}</td><td><span class="sig ${sg}">${lab}</span></td></tr>`;});
+  document.getElementById("wl").innerHTML=h;
+  let nb=0,nh=0,nf=0;rows.forEach(r=>{const s=sigOf(r.e);if(s==="BUY"||s==="LBUY")nb++;else if(s==="FADE"||s==="LFADE")nf++;else nh++;});
+  document.getElementById("cBuy").innerHTML=nb+"<span>buy</span>";document.getElementById("cHold").innerHTML=nh+"<span>hold</span>";document.getElementById("cFade").innerHTML=nf+"<span>fade</span>";
+  const sorted=[...rows].sort((a,b)=>b.e-a.e),tb=sorted[0],tf=sorted[sorted.length-1];
+  document.getElementById("sigLine").innerHTML=`top buy <b style="color:var(--buy)">${tb.t} ${tb.e>=0?'+':''}${tb.e.toFixed(1)}</b><br>top fade <b style="color:var(--fade)">${tf.t} ${tf.e.toFixed(1)}</b>`;
+  drawLadder(T);}
+
+const pchips=document.getElementById("pchips");
+STARS.forEach(s=>{const b=document.createElement("button");b.className="pchip";b.innerHTML=`<i style="background:${col(CLR[s.team])}"></i>${s.n} out`;
+  b.addEventListener("click",()=>{out.has(s.n)?out.delete(s.n):out.add(s.n);b.classList.toggle("off",out.has(s.n));render();});pchips.appendChild(b);});
+function drawScatter(T){const sv=document.getElementById("vchart"),w=430,h=360,pL=34,pB=34,pT=12,pR=12,mx=27;
+  const X=p=>pL+(p/mx)*(w-pL-pR),Y=p=>h-pB-(p/mx)*(h-pT-pB);let g=sv.querySelector("defs").outerHTML;
+  for(let p=0;p<=25;p+=5)g+=`<line x1="${X(p)}" y1="${Y(0)}" x2="${X(p)}" y2="${Y(mx)}" stroke="${col('--grid')}"/><line x1="${X(0)}" y1="${Y(p)}" x2="${X(mx)}" y2="${Y(p)}" stroke="${col('--grid')}"/><text class="axis" x="${X(p)}" y="${Y(0)+13}" text-anchor="middle">${p}</text><text class="axis" x="${X(0)-5}" y="${Y(p)+3}" text-anchor="end">${p}</text>`;
+  g+=`<text class="axt" x="${X(2)}" y="${Y(24)}" fill="${col('--buy')}" opacity=".75" style="font-size:9.5px">UNDERVALUED &middot; buy</text><text class="axt" x="${X(20)}" y="${Y(3)}" text-anchor="end" fill="${col('--fade')}" opacity=".75" style="font-size:9.5px">OVERVALUED &middot; fade</text>`;
+  g+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(mx)}" y2="${Y(mx)}" stroke="${col('--mut')}" stroke-width="1.1" stroke-dasharray="4 4" opacity=".6"/><text class="axt" x="${X(mx/2)}" y="${h-4}" text-anchor="middle">market price (%)</text><text class="axt" transform="rotate(-90 11 ${Y(mx/2)})" x="11" y="${Y(mx/2)}" text-anchor="middle">fair value (%)</text>`;
+  TEAMS.forEach(t=>{const me=meff(t,T),base=fairAt(T,t),e=me-MKT[t],v=sigClr(e),r=4+Math.sqrt(fragRaw[t])*3.4,on=sel===t;
+    if(Math.abs(me-base)>0.1)g+=`<line x1="${X(MKT[t])}" y1="${Y(base)}" x2="${X(MKT[t])}" y2="${Y(me)+r+1}" stroke="${col(CLR[t])}" stroke-width="1" marker-end="url(#ah)" opacity=".7"/>`;
+    g+=`<circle onclick="pick('${t}')" style="cursor:pointer" cx="${X(MKT[t])}" cy="${Y(me)}" r="${r}" fill="${col(CLR[t])}" fill-opacity="${on?.9:.55}" stroke="${col(v)}" stroke-width="${on?3:1.8}"/><text x="${X(MKT[t])}" y="${Y(me)-r-3}" text-anchor="middle" style="font-size:10px;font-weight:${on?700:600};fill:${col('--ink')}">${t.slice(0,3).toUpperCase()}</text>`;});
+  sv.innerHTML=g;}
+
+function drawChaos(T){const sv=document.getElementById("cchart"),w=430,h=300,pL=30,pB=34,pT=12,pR=58,mx=27;
+  const X=t=>pL+(t-Tmin)/(Tmax-Tmin)*(w-pL-pR),Y=p=>h-pB-(p/mx)*(h-pT-pB);
+  let g="";for(let p=0;p<=25;p+=5)g+=`<line x1="${pL}" y1="${Y(p)}" x2="${w-pR}" y2="${Y(p)}" stroke="${col('--grid')}"/><text class="axis" x="${pL-5}" y="${Y(p)+3}" text-anchor="end">${p}</text>`;
+  g+=`<text class="axt" x="${pL}" y="${h-4}">calm</text><text class="axt" x="${w-pR}" y="${h-4}" text-anchor="end">wild &rarr;</text>`;
+  const PACK=["England","Brazil","Portugal","Colombia","Netherlands","Germany"],LINES=[["Spain","--spain"],["Argentina","--arg"],["France","--fra"],["Norway","--nor"],["Morocco","--moro"]];
+  PACK.forEach(n=>{const dim=sel&&sel!==n;g+=`<polyline points="${Ts.map(t=>`${X(t)},${Y(S[t.toFixed(2)][n])}`).join(" ")}" fill="none" stroke="${col(sel===n?CLR[n]:'--pack')}" opacity="${dim?.25:.55}" stroke-width="${sel===n?2.4:1.3}"/>`;});
+  LINES.forEach(([n,c])=>{const dim=sel&&sel!==n;g+=`<polyline points="${Ts.map(t=>`${X(t)},${Y(S[t.toFixed(2)][n])}`).join(" ")}" fill="none" stroke="${col(c)}" opacity="${dim?.3:1}" stroke-width="${sel===n?3:2.1}"/><text class="endlab" x="${w-pR+4}" y="${Y(S["3.00"][n])+(n==='France'?10:3)}" fill="${col(c)}" opacity="${dim?.3:1}">${n}</text>`;});
+  const cx=X(T);g+=`<line x1="${cx}" y1="${pT}" x2="${cx}" y2="${h-pB}" stroke="${col('--accent')}" stroke-width="1.2" stroke-dasharray="2 3" opacity=".6"/>`;
+  sv.innerHTML=g;}
+
+function drawDonut(T){const sv=document.getElementById("donut"),cx=108,cy=108,R=80,r=46,sh=confAt(T),tot=sh.reduce((a,b)=>a+b,0);let a=-Math.PI/2,g="";
+  CONF.forEach(([n,c],idx)=>{const a1=a+(sh[idx]/tot)*2*Math.PI,P=(rr,aa)=>[cx+rr*Math.cos(aa),cy+rr*Math.sin(aa)],[x0,y0]=P(R,a),[x1,y1]=P(R,a1),[x2,y2]=P(r,a1),[x3,y3]=P(r,a),lg=(a1-a)>Math.PI?1:0;
+    g+=`<path d="M${x0},${y0} A${R},${R} 0 ${lg} 1 ${x1},${y1} L${x2},${y2} A${r},${r} 0 ${lg} 0 ${x3},${y3} Z" fill="${c}" stroke="${col('--panel')}" stroke-width="1.5"/>`;a=a1;});
+  g+=`<text x="${cx}" y="${cy-3}" text-anchor="middle" style="font-family:var(--mono);font-size:18px;font-weight:700;fill:${col('--accent')}">${sh[0].toFixed(0)}%</text><text x="${cx}" y="${cy+13}" text-anchor="middle" class="axis">Europe</text>`;
+  let ly=24;CONF.forEach(([n,c],idx)=>{g+=`<rect x="232" y="${ly-9}" width="10" height="10" rx="2" fill="${c}"/><text x="248" y="${ly}" style="font-size:11.5px;fill:${col('--ink')}">${n}</text><text x="418" y="${ly}" text-anchor="end" style="font-family:var(--mono);font-size:11.5px;fill:${col('--mut')}">${sh[idx].toFixed(1)}%</text>`;ly+=30;});
+  sv.innerHTML=g;}
+
+function drawGT(){const mx=Math.max(...GT.map(d=>d.r));let h="";GT.forEach(d=>{h+=`<tr><td style="width:36%"><span class="pn">${d.p}</span><div class="tm">${d.t}</div></td><td class="rt" style="width:13%">${d.g}g</td><td style="width:51%"><span class="bar" style="width:${Math.round(d.r/mx*120)}px"></span> <span class="rt" style="font-weight:600;color:var(--ink)">${d.r.toFixed(2)}</span><span style="color:var(--mut);font-size:10px">/cap</span></td></tr>`;});
+  document.getElementById("gtb").innerHTML=h;}
+
+function drawFIFA(){let h="";FIFA.forEach(([t,fr])=>{const dr=mRank[t],d=fr-dr;
+  const cls=d>=2?"up":d<=-2?"dn":"eq",arrow=d>=2?"\u25B2":d<=-2?"\u25BC":"\u2013";
+  const take=d>=4?"we rate far higher":d>=2?"we rate higher":d<=-4?"we fade hard":d<=-2?"we rate lower":"about right";
+  h+=`<tr onclick="pick('${t}')"><td class="tn">${t}</td><td class="rt">#${fr}</td><td class="rt">#${dr}</td><td><span class="dv ${cls}">${arrow} ${take}</span></td></tr>`;});
+  document.getElementById("fifab").innerHTML=h;}
+
+document.querySelectorAll("th[data-s]").forEach(th=>th.addEventListener("click",()=>{sortBy=th.dataset.s;render();}));
+let stake=100;const STK=[50,100,250,500,1000];const stEl=document.getElementById("stakes");
+STK.forEach(v=>{const b=document.createElement("button");b.className="stk"+(v===stake?" on":"");b.textContent="$"+v;b.dataset.v=v;
+  b.addEventListener("click",()=>{stake=v;document.querySelectorAll(".stk").forEach(x=>x.classList.toggle("on",+x.dataset.v===stake));render();});stEl.appendChild(b);});
+const betsel=document.getElementById("betsel");
+TEAMS.forEach(t=>{const o=document.createElement("option");o.value=t;o.textContent=t;betsel.appendChild(o);});
+betsel.value="Argentina";betsel.addEventListener("change",()=>{sel=betsel.value;render();});
+const amer=D=>D>=2?"+"+Math.round((D-1)*100):"-"+Math.round(100/(D-1));
+function evOf(t,T){const pMkt=MKT[t]/100,D=1/pMkt,pMod=meff(t,T)/100;return{D,pMkt,pMod,win:stake*(D-1),ev:stake*(pMod*D-1),edge:(pMod*D-1)*100};}
+function drawBoard(T){const rows=TEAMS.map(t=>({t,...evOf(t,T)})).sort((a,b)=>b.ev-a.ev),mx=Math.max(...rows.map(r=>Math.abs(r.ev)))||1;
+  let h="";rows.forEach(r=>{const c=r.ev>=0?'--buy':'--fade',wd=Math.abs(r.ev)/mx*50,left=r.ev>=0?50:50-wd;
+    h+=`<div class="vb-row ${sel===r.t?'sel':''}" onclick="pick('${r.t}')"><div class="vn"><span class="dot" style="background:${col(CLR[r.t])}"></span>${r.t}</div><div class="vt"><span class="vf" style="left:${left}%;width:${wd}%;background:${col(c)}"></span></div><div class="ve" style="color:${col(c)}">${r.ev>=0?'+$':'-$'}${Math.abs(r.ev).toFixed(0)}</div></div>`;});
+  document.getElementById("vboard").innerHTML=h;}
+function renderBet(T){const t=(sel&&MKT[sel])?sel:"Argentina";betsel.value=t;const o=evOf(t,T),mxbar=Math.max(o.win,stake);
+  document.getElementById("betodds").textContent=`market odds ${amer(o.D)} \u00b7 model ${(o.pMod*100).toFixed(0)}% vs market ${(o.pMkt*100).toFixed(0)}%`;
+  document.getElementById("poRisk").style.width=(stake/mxbar*100)+"%";document.getElementById("poWin").style.width=(o.win/mxbar*100)+"%";
+  document.getElementById("bWin").textContent="+$"+o.win.toFixed(0);document.getElementById("bLose").textContent="\u2212$"+stake;
+  const evEl=document.getElementById("bEV");evEl.textContent=(o.ev>=0?"+$":"\u2212$")+Math.abs(o.ev).toFixed(0);evEl.style.color=col(o.ev>=0?'--buy':'--fade');
+  document.getElementById("bVerdict").innerHTML=o.ev>=0?`<b class="pos">+${o.edge.toFixed(0)}% edge.</b> the book pays more than the model's odds, a value bet.`:`<b class="neg">${o.edge.toFixed(0)}% edge.</b> you'd be overpaying the market here.`;
+  drawBoard(T);}
+const reg=document.getElementById("reg");
+function render(){const T=parseFloat(reg.value);drawWL(T);drawScatter(T);drawChaos(T);drawDonut(T);renderBet(T);
+  document.getElementById("regread").innerHTML=`<b>${level(T)}</b>`;
+  const sp=fairAt(T,"Spain");document.getElementById("m1s").textContent=sp.toFixed(0)+"% to win the cup";
+  gauge("g1",sp/30,sp.toFixed(0)+"%",col('--spain'));
+  const e=sp-MKT.Spain,m2=document.getElementById("m2");m2.textContent=(e>=0?"+":"")+e.toFixed(1);m2.className="big "+(e>=0?"pos":"neg");}
+reg.addEventListener("input",render);
+drawGT();drawFIFA();render();
+</script>
+</body>
+</html>
